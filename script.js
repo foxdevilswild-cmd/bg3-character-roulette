@@ -104,6 +104,7 @@ function generateRace() {
 }
 
 
+
 function generateRomance(usedRomances = [], playerName = "") {
 
     let availableRomances =
@@ -111,16 +112,23 @@ function generateRomance(usedRomances = [], playerName = "") {
             romance => !usedRomances.includes(romance)
         );
 
-    // Anni darf keinen Astarion bekommen 😉
-    if (playerName === "Anni") {
-        availableRomances =
-            availableRomances.filter(
-                romance => romance !== "Astarion"
-            );
-    }
+    // Bereits gespielte Romanzen ausschließen
+    const excludedRomances = {
+        "Anni": ["Astarion", "Minthara"],
+        "Jenny": ["Halsin"]
+    };
+
+    const excluded =
+        excludedRomances[playerName] || [];
+
+    availableRomances =
+        availableRomances.filter(
+            romance => !excluded.includes(romance)
+        );
 
     return random(availableRomances);
 }
+
 
 function generateClass() {
 
